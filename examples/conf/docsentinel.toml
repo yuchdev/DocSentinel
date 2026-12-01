@@ -136,4 +136,4 @@ documentation_naming_prefix_patterns = []  # e.g. ["[0-9][0-9][0-9][0-9]-"] for 
 # at_reference_extensions = ["md", "markdown", "mdx", "txt", "rst", "toml", "json", "yaml", "yml", "py"]
 
 # --- Reports and extensions (Milestone 0007) ---
-# Domain labels (telemetry_extensions / telemetry_domains): see examples/telemetry-domains.toml
+# Domain labels (telemetry_extensions / telemetry_domains): see examples/conf/telemetry-domains.toml
