@@ -130,8 +130,8 @@ def test_guide_links_the_spec_the_threat_model_and_the_example():
     Scenario:
         Given the guide text
         When its links and trust-model section are inspected
-        Then it links the template spec, the threat model and ``examples/telemetry-domains.toml``, and names the
-        gate, ``python -P``, the console script and residuals R1-R5.
+        Then it links the template spec, the threat model and ``examples/conf/telemetry-domains.toml``,
+        the example target exists as a file, and it names the gate, ``python -P``, the console script and residuals R1-R5.
 
     Boundaries:
         - Focus: threat model checklist item 13
@@ -146,9 +146,10 @@ def test_guide_links_the_spec_the_threat_model_and_the_example():
     for target in (
         "/docs/specs/report-template-format.md",
         "/docs/security/threat-model-0007-extensions-2026-11-03.md",
-        "/examples/telemetry-domains.toml",
+        "/examples/conf/telemetry-domains.toml",
     ):
         assert f"]({target})" in text
+    assert (GUIDE.parents[3] / "examples" / "conf" / "telemetry-domains.toml").is_file()
     for phrase in ("--allow-python-extensions", "DOCSENTINEL_ALLOW_PYTHON_EXTENSIONS=1", "`-P`", "console script"):
         assert phrase in text
     assert all(f"**R{number}.**" in text for number in range(1, 6))

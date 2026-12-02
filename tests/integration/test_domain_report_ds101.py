@@ -4,7 +4,7 @@ The ``ds101/dangling_file_link`` case is loaded twice, under ``.claude/agents/``
 ``docs/``, so each copy carries one dangling link. Pins threat model
 ``docs/security/threat-model-0007-extensions-2026-11-03.md`` M23 (first match wins), M24 (the core
 ``doc.domain`` from ``domain_for``; the report and ``FaultEvent.domain`` cannot disagree) and the
-shipped example configuration ``examples/telemetry-domains.toml``.
+shipped example configuration ``examples/conf/telemetry-domains.toml``.
 """
 
 import importlib
@@ -21,7 +21,7 @@ from docsentinel.telemetry.builtin.domain import domain_for
 from tests.asset_helpers import load_asset_case
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-EXAMPLE_CONFIG = REPO_ROOT / "examples" / "telemetry-domains.toml"
+EXAMPLE_CONFIG = REPO_ROOT / "examples" / "conf" / "telemetry-domains.toml"
 
 AGENT_DOC = ".claude/agents/README.md"
 DOCS_DOC = "docs/README.md"
@@ -52,7 +52,7 @@ def test_example_config_labels_agent_and_docs_documents_in_json(tmp_path: Path, 
     [Integration] domain report ds101: verifies the example config labels agent and docs documents (M23, M24).
 
     Scenario:
-        Given ``examples/telemetry-domains.toml`` as the root config and a dangling link in
+        Given ``examples/conf/telemetry-domains.toml`` as the root config and a dangling link in
         ``.claude/agents/README.md`` and in ``docs/README.md``
         When ``docsentinel scan --format json`` runs
         Then the first document's ``domain`` is ``agent``, the second's ``docs``, and the exit code stays 1.
@@ -80,7 +80,7 @@ def test_example_config_is_valid_and_ordered():
     [Integration] domain report ds101: verifies the shipped example config loads with its documented order (M23).
 
     Scenario:
-        Given ``examples/telemetry-domains.toml``
+        Given ``examples/conf/telemetry-domains.toml``
         When ``load_config`` reads it as an explicit config file
         Then it enables ``builtin:domain`` and keeps the five rules in file order, catch-all last.
 

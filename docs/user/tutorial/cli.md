@@ -763,7 +763,7 @@ ignore = []
 equivalent alias `doc_sentinel.toml`, because keeping both files is ambiguous.
 
 For a comprehensive example of fast-profile policy options (DS104–DS118) with
-all defaults documented, see [examples/docsentinel.toml](/examples/docsentinel.toml).
+all defaults documented, see [examples/conf/docsentinel.toml](/examples/conf/docsentinel.toml).
 
 ---
 
