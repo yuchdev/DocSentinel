@@ -135,7 +135,7 @@ the boolean false. `off` closes only this one way for a job to affect a later on
 untrusted fork pull requests on a self-hosted runner that also runs protected jobs.
 
 For a working annotated example of every option in this page, see
-[examples/docsentinel.toml](/examples/docsentinel.toml).
+[examples/conf/docsentinel.toml](/examples/conf/docsentinel.toml).
 
 ---
 

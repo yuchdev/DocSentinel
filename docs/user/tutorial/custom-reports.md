@@ -113,7 +113,7 @@ domain = "docs"
 - It is an array of tables, so a TOML formatter that sorts keys cannot reorder it.
 - In `pyproject.toml`, write `[[tool.doc_sentinel.telemetry_domains]]`.
 
-[`examples/telemetry-domains.toml`](/examples/telemetry-domains.toml) is a fuller
+[`examples/conf/telemetry-domains.toml`](/examples/conf/telemetry-domains.toml) is a fuller
 example that maps `.claude/agents/**` and `.claude/skills/**` to `agent`.
 
 With `builtin:domain` loaded, the packaged `json` report shows each document's domain,
@@ -401,5 +401,5 @@ The full analysis is the
 
 - [Report Formats](report.md): the packaged templates and their output.
 - [Report template format](/docs/specs/report-template-format.md): the full template contract.
-- [`examples/telemetry-domains.toml`](/examples/telemetry-domains.toml): a domain table to copy.
+- [`examples/conf/telemetry-domains.toml`](/examples/conf/telemetry-domains.toml): a domain table to copy.
 - [CLI Tutorial](cli.md): every `scan` option.
