@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 # A plain `pip install docsentinel` installs all three profiles (fast, standard, deep).
 dependencies = [
     "flakeforge>=1.2.0",
-    "release-saga==1.2.0",
+    "release-saga>=1.2.0",
     # standard profile
     "scikit-learn>=1.4",
     "textstat>=0.7",
