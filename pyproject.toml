@@ -1,13 +1,11 @@
 [project]
 name = "docsentinel"
-version = "1.3.0"
+version = "1.3.1"
 description = "Deterministic-first documentation inventory and future QA framework"
 readme = "README.md"
 requires-python = ">=3.12"
 # A plain `pip install docsentinel` installs all three profiles (fast, standard, deep).
 dependencies = [
-    "flakeforge>=1.2.0",
-    "release-saga>=1.2.0",
     # standard profile
     "scikit-learn>=1.4",
     "textstat>=0.7",
@@ -32,6 +30,16 @@ test = ["pytest>=8,<10"]
 fast = []
 standard = []
 deep = []
+
+# Development-only tools (PEP 735): never part of the published wheel's metadata, so installing
+# docsentinel no longer pulls them in. `uv sync` and `uv run` install the `dev` group by default.
+# flakeforge is the X-rule lint gate (tests/flake8_lint, the Claude delivery hook); release-saga
+# drives the release (version bump, GitHub release, PyPI, S3).
+[dependency-groups]
+dev = [
+    "flakeforge>=1.2.0",
+    "release-saga>=1.2.0",
+]
 
 [build-system]
 requires = ["hatchling>=1.32.4,<2"]

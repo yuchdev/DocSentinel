@@ -38,7 +38,7 @@ DocSentinel is at **M0, an inventory scaffold only**. It discovers Markdown file
   - `standard`: planned corpus and mechanical checks, such as duplicated text and facts.
   - `deep`: planned semantic integrations that are explicitly enabled.
   - None of these checks exist yet. No network or model calls happen. `/docs/architecture/README.md` records these boundaries.
-- **Dependencies**: `flakeforge==1.1.0` and `release-saga==1.2.0` are pinned in `pyproject.toml` but not yet imported anywhere.
+- **Dependencies**: `flakeforge` and `release-saga` are dev-only tools in the `dev` dependency group of `pyproject.toml` (never imported by `src/`, not in the wheel).
 
 ## What you produce
 

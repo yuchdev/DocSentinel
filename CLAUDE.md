@@ -17,7 +17,7 @@ DocSentinel is a deterministic-first documentation QA framework and Python libra
 
 ## Commands
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Optional dependency extras are `test` (`pytest`), `standard` (`scikit-learn`, `textstat`, `docsig`), and `deep` (`spacy`, `textacy`).
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Optional dependency extras are `test` (`pytest`), `standard` (`scikit-learn`, `textstat`, `docsig`), and `deep` (`spacy`, `textacy`). Development tools (`flakeforge`, the lint gate in `tests/flake8_lint/`, and `release-saga`) live in the PEP 735 `dev` dependency group, which `uv sync` and `uv run` install by default; they are not in the published wheel's `Requires-Dist`.
 
 ```sh
 uv sync --extra test --extra standard --extra deep
@@ -79,7 +79,7 @@ CLI exit codes: `0` = scan succeeded with no blocking findings (or advisory-only
 ## Conventions
 
 - Deterministic-first: fast and standard detectors are strictly deterministic. Deep profile is heuristic and advisory-only (exit code 0); it needs no confirmation step, only `profile = "deep"` and the deep dependencies.
-- Dependencies: `httpx` is a declared core dependency (Milestone 0010), imported only by `fact_check/lenz.py` on the open-gate deep path; `import docsentinel` and fast/standard scans never import it.
+- Dependencies: `flakeforge` and `release-saga` are dev-only (the `dev` dependency group, never imported by `src/`); the flakeforge lint test skips when flakeforge is not installed. `httpx` is a declared core dependency (Milestone 0010), imported only by `fact_check/lenz.py` on the open-gate deep path; `import docsentinel` and fast/standard scans never import it.
 - Profiles: `fast` (structural/reference checks, stdlib-only at scan time; note: `pyproject.toml` lists `spacy` as a core dependency — always installed but not imported during fast or standard scans, and removing it is an open product decision), `standard` (corpus/signatures, `docsentinel[standard]`), `deep` (semantic contradictions, `docsentinel[deep]`). Profiles are exact rather than cumulative.
 - Rule selection: exact codes or prefixes via `select` / `ignore` (e.g. `select = ["DS1"]`).
 - No hardcoded output format: every report layout lives in a template (`telemetry/templates/*.json` or a user template), never in `reporting.py`, `telemetry/engine.py` or a detector; the AST tripwire test enforces it. A new format is a new template, not a new branch. Untrusted values (paths, messages, `value`, extension output) reach a text sink only through a neutralizing filter. `doc.domain` is a repository-asserted label (default `docs`), never a verified ownership signal.

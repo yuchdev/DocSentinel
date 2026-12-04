@@ -3,6 +3,13 @@
     "download_link": "https://packages-s3-useast1-any.s3.amazonaws.com/{package_name_dash}/{package_name_dash}-{version}-py3-none-any.whl"
   },
   "releases": {
+    "1.3.1": {
+      "release_notes": [
+        "Packaging: `flakeforge` and `release-saga` are no longer runtime dependencies. They were listed in `[project].dependencies` although DocSentinel never imports them, so every `pip install docsentinel` pulled in a lint framework and a release tool and pinned their versions in your environment. Both now live in the PEP 735 `dev` dependency group, which is not part of the published wheel metadata.",
+        "No behaviour change: the CLI, the Python API, the pytest plugin, rules, configuration and report output are identical to 1.3.0. If your own project used `flakeforge` or `release-saga` only because DocSentinel installed it, add it to your own dependencies.",
+        "Contributors: `uv sync` and `uv run` install the `dev` group by default, so the flakeforge lint gate (`tests/flake8_lint/`) and the release tooling work as before. The lint gate test now skips, instead of failing to import, when flakeforge is not installed (for example after `pip install .[test]`)."
+      ]
+    },
     "1.3.0": {
       "release_notes": [
         "BEHAVIOUR CHANGE: `DS103` (unresolvable path-like code spans) is now an opt-in rule. By default a scan checks Markdown links and `@`-document mentions only, and the scan notice, `docsentinel rules` and `docsentinel doctor` name `DS103 (set reference_scope = \"strict\")` as not enabled, so a default scan never reads as if it had checked code-span paths.",

@@ -8,10 +8,13 @@ from typing import get_type_hints
 
 import docsig
 import pytest
-from flakeforge.config import load_config
-from flakeforge.testing import assert_lint_clean
 
 from docsentinel.telemetry import extensions
+
+# flakeforge is a development-only tool (the `dev` dependency group), not a runtime dependency:
+# skip this gate when it is absent (e.g. `pip install .[test]`); `uv sync` always installs it.
+load_config = pytest.importorskip("flakeforge.config").load_config
+assert_lint_clean = pytest.importorskip("flakeforge.testing").assert_lint_clean
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 

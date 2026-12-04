@@ -34,7 +34,7 @@ The full suite takes several minutes because the complexity tests measure CPU ti
 | `tests/unit/` | Unit | Tests one function with tiny inline strings. Never loads assets. |
 | `tests/mock/` | Mock | Replaces an external resource, for example the filesystem recorder tests. |
 | `tests/integration/` | Integration | Runs a detector, a scan or the CLI over text assets in `tests/assets/`. File names carry the rule IDs as a suffix (for example `_ds113`). |
-| `tests/flake8_lint/` | Lint gate | Lints `src`, `tests` and `scripts` with the flakeforge X-rules and no baseline. |
+| `tests/flake8_lint/` | Lint gate | Lints `src`, `tests` and `scripts` with the flakeforge X-rules and no baseline. flakeforge comes from the `dev` dependency group; the test skips when it is not installed. |
 | `tests/assets/` | Fixtures | One directory per rule code and case (`dsNNN/case`), loaded with the `asset_case` fixture. See `tests/assets/README.md`. |
 | `tests/reference/` | Frozen oracles | Pre-fix copies of DS101 and DS103 used for parity checks. Never refresh them. |
 
