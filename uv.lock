@@ -614,7 +614,7 @@ requires-dist = [
     { name = "flakeforge", specifier = ">=1.2.0" },
     { name = "httpx", specifier = ">=0.28,<1" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8,<10" },
-    { name = "release-saga", specifier = "==1.2.0" },
+    { name = "release-saga", specifier = ">=1.2.0" },
     { name = "scikit-learn", specifier = ">=1.4" },
     { name = "spacy", specifier = ">=3.8.16" },
     { name = "textacy", marker = "python_full_version < '3.13'", specifier = ">=0.13" },
